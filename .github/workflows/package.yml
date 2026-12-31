@@ -278,7 +278,9 @@ jobs:
           seed = sys.argv[1].lower()
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write('seed=' + seed + '\n')
-              out.write('key=data-seed-v3-' + hashlib.sha256(seed.encode()).hexdigest()[:16] + '\n')
+              data_gib = os.environ.get('INPUT_DATA_GIB', '').strip()
+              size = '-gib' + data_gib if data_gib else ''
+              out.write('key=data-seed-v3-' + hashlib.sha256(seed.encode()).hexdigest()[:16] + size + '\n')
           PY
 
       - uses: actions/cache@v4
